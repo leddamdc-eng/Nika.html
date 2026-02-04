@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nika, Will You Be My Valentine?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      overflow: hidden;
+      padding: 20px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 30px 20px;
+      text-align: center;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+
+    h1 {
+      font-size: 1.6rem;
+      margin-bottom: 12px;
+      line-height: 1.3;
+    }
+
+    p {
+      font-size: 1rem;
+      margin-bottom: 28px;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      position: relative;
+      height: 90px;
+      margin-bottom: 10px;
+    }
+
+    button {
+      padding: 14px 28px;
+      font-size: 1rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      position: absolute;
+    }
+
+    .yes {
+      background: #fff;
+      color: #ff4d6d;
+      font-weight: bold;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .yes:active {
+      transform: translateX(-50%) scale(1.08);
+    }
+
+    .no {
+      background: transparent;
+      border: 2px solid #fff;
+      color: #fff;
+
+      /* NO IS IMPOSSIBLE */
+      pointer-events: none;
+      user-select: none;
+      opacity: 0.9;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.1rem;
+      display: none;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>💖 Nika, will you be my Valentine? 💖</h1>
+    <p>
+      Out of everyone in this world,<br>
+      I’d really love it if it was you.
+    </p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">Yes 💕</button>
+      <button class="no" id="noBtn" aria-hidden="true" tabindex="-1">
+        No 🙈
+      </button>
+    </div>
+
+    <div class="message" id="message">
+      Yay!! 💘 I’m so happy, Nika 🌹<br>
+      Happy Valentine’s Day 💖
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+
+    // No button runs forever 😈
+    function moveNoForever() {
+      const maxX = 120;
+      const maxY = 30;
+      const x = Math.random() * maxX * 2 - maxX;
+      const y = Math.random() * maxY * 2 - maxY;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+    setInterval(moveNoForever, 300);
+
+    function sayYes() {
+      // 📳 VIBRATION (mobile)
+      if (navigator.vibrate) {
+        navigator.vibrate([120, 60, 120]);
+      }
+
+      document.getElementById('message').style.display = 'block';
+      createHearts();
+    }
+
+    function createHearts() {
+      const container = document.getElementById('hearts');
+      for (let i = 0; i < 24; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = '💖';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        container.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
